@@ -22,20 +22,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Gradle 8.9
+      - name: Install Gradle
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip -d "$HOME"
 
       - name: Unpack Android project
         run: |
-          unzip -q PurpleAndroidProject.zip -d extracted
+          unzip -q PurpleAndroidProject_with_icon.zip -d extracted
           PROJECT_FILE=$(find extracted -name settings.gradle -print -quit)
           if [ -z "$PROJECT_FILE" ]; then
             echo "Gradle project not found"
             exit 1
           fi
-          echo "PROJECT_DIR=$(dirname "$PROJECT_FILE")" >> $GITHUB_ENV
+          echo "PROJECT_DIR=$(dirname "$PROJECT_FILE")" >> "$GITHUB_ENV"
 
       - name: Build APK
         run: |
